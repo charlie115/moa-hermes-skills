@@ -31,6 +31,13 @@ Hermes receives effective permission from:
 
 Write actions require the connected user to currently be `admin`.
 
+Current ERP API behavior:
+
+- `admin`: can use permitted Hermes reads and writes when claim scopes allow them.
+- `manager`: can use non-report Hermes reads when claim scopes allow them, but cannot write.
+- `user`: can authenticate with `/api/hermes/me`, but ERP resource/action endpoints are intentionally not exposed because the Hermes resources are not masked like the human user UI.
+- `pending` or unapproved: blocked before role-specific checks.
+
 ## Do Not Do
 
 Hermes must not:

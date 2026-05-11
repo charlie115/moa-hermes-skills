@@ -14,6 +14,27 @@ Content-Type: application/json
 
 Never send the API key in a query string.
 
+## Structured Adapter
+
+Prefer:
+
+```bash
+python3 skills/moa-erp/scripts/moa_erp.py me
+python3 skills/moa-erp/scripts/moa_erp.py resource clients --param search=테스트
+python3 skills/moa-erp/scripts/moa_erp.py action sale_payment.create --payload @skills/moa-erp/examples/add-sale-payment.json
+```
+
+Adapter behavior:
+
+- Reads `HERMES_ERP_BASE_URL` and `HERMES_ERP_API_KEY` from environment variables.
+- Allows only known resources and actions.
+- Calls only `/api/hermes/*`.
+- Sends API keys only in the `Authorization` header.
+- For writes, re-reads the affected record when it can infer the target.
+- Accepts payloads as JSON strings, `@file`, plain file paths, or `-` for stdin.
+
+Use raw `curl` examples below only when the adapter is unavailable or when debugging the adapter itself.
+
 ## Identity
 
 ```http

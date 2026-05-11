@@ -46,6 +46,18 @@ Authorization: Bearer <HERMES_ERP_API_KEY>
 Content-Type: application/json
 ```
 
+## Preferred Adapter
+
+Prefer the bundled Python adapter over hand-written `curl` for normal work:
+
+```bash
+python3 skills/moa-erp/scripts/moa_erp.py me
+python3 skills/moa-erp/scripts/moa_erp.py resource sales --param from=2026-05-01 --param to=2026-05-31
+python3 skills/moa-erp/scripts/moa_erp.py action sale_payment.create --payload @skills/moa-erp/examples/add-sale-payment.json
+```
+
+The adapter validates supported resources/actions, refuses non-`/api/hermes/*` paths, sends credentials only in the `Authorization` header, parses JSON, and re-reads affected records after writes unless `--no-verify` is passed.
+
 ## First Call
 
 Always start a session by checking identity and effective permissions:
@@ -62,6 +74,7 @@ Continue only if the returned `acting_user.role` and `scopes` cover the requeste
 - Use only `/api/hermes/*` endpoints.
 - Do not call human session endpoints such as `/api/sales`, `/api/purchases`, `/api/clients`, or `/api/auth/*`.
 - Do not connect to Neon, Supabase, or any database directly.
+- Prefer `scripts/moa_erp.py` for requests. Use raw `curl` only when debugging adapter behavior.
 - For multi-step work, create a goal first with `POST /api/hermes/goals`.
 - Read current ERP data before writing.
 - Use `POST /api/hermes/actions` for all writes.
