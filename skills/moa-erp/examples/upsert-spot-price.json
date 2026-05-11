@@ -1,0 +1,8 @@
+{
+  "action": "spot_price.upsert",
+  "payload": {
+    "price_date": "2026-05-11",
+    "product": "gold",
+    "price_usd": 2350.25
+  }
+}

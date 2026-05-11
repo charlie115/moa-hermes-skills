@@ -4,18 +4,17 @@ This is a Hermes Agent skill bundle for the Moa Metal ERP Hermes API.
 
 ## Install
 
-Copy or install this directory as a Hermes skill:
+Install from the public Hermes skill tap:
 
 ```bash
-mkdir -p ~/.hermes/skills/productivity
-cp -R skills/moa-erp ~/.hermes/skills/productivity/moa-erp
+hermes skills tap add charlie115/moa-hermes-skills
+hermes skills install charlie115/moa-hermes-skills/moa-erp --now
 ```
 
-If this repository is published as a Hermes skill tap, install it through Hermes:
+Direct repository path install is also supported:
 
 ```bash
-hermes skills tap add <owner>/<repo>
-hermes skills install moa-erp
+hermes skills install charlie115/moa-hermes-skills/skills/moa-erp --now
 ```
 
 ## Runtime Secrets

@@ -4,7 +4,7 @@ Public Hermes skill bundles for connecting Hermes Agent to Moa Metal systems.
 
 ## Available Skills
 
-- `moa-erp`: Read Moa ERP data, manage goals, and perform approved ERP write actions through the Hermes API.
+- `moa-erp`: Read Moa ERP data, manage goals, and perform approved ERP write actions through the Hermes API, including clients, purchases, sales, payments, inventory adjustments, exchange rates, and spot prices.
 
 ## Install
 

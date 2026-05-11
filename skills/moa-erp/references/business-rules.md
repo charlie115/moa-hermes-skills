@@ -6,7 +6,9 @@ The ERP server is authoritative for:
 
 - purchase amount, VAT, total cost, unpaid amount
 - sale VAT, sale total, margin, unpaid amount
+- linked purchase product match, remaining quantity checks, and sale purchase amount recalculation
 - inventory movement creation and updates
+- exchange rate, spot price, and inventory adjustment writes
 - overdue calculations
 - role and scope checks
 - audit and Hermes action logs
@@ -36,7 +38,7 @@ Hermes must not:
 - delete clients, purchases, sales, payments, attachments, or users
 - approve, reject, or change users
 - upload, view, delete, or modify attachment files
-- change exchange rates or spot prices
+- delete exchange rates, spot prices, or inventory adjustments
 - use direct DB access
 - use browser login sessions or human-facing API endpoints
 - print or store the API key in chat, notes, logs, or examples
@@ -68,6 +70,8 @@ Import purchase:
 - fees and customs fields are included in total cost
 - do not use `total_cost` as the unpaid base
 
+When updating a purchase that already has linked sales, the ERP server blocks product and unit price changes and blocks reducing quantity below the already-linked sale quantity.
+
 ## Sales
 
 Hermes must provide:
@@ -76,13 +80,36 @@ Hermes must provide:
 - `sale_amount`
 - optionally `sale_total_client`
 - discount fields if applicable
+- `purchase_id` when the sale must consume a specific purchase lot
 
 The server applies:
 
+- product matching against the linked purchase
+- remaining purchase quantity checks
+- `purchase_amount` recalculation from the linked purchase when `purchase_id` is present
 - zero-rated sales
 - discount VAT behavior
 - sale total tolerance
 - inventory movement synchronization
+
+## Market Data
+
+Exchange rates and spot prices are idempotent upserts:
+
+- `exchange_rate.upsert` is unique by `rate_date`
+- `spot_price.upsert` is unique by `price_date + product`
+
+Read existing rows before upserting, and report whether the server created a new row or updated an existing date/product combination when that matters to the user.
+
+## Inventory Adjustments
+
+Inventory adjustments directly affect the inventory ledger:
+
+- positive quantity increases stock
+- negative quantity decreases stock
+- `amount` represents the adjustment value used in stock valuation
+
+Use `inventory_adjustment.update` to correct mistakes. Deleting adjustments is not exposed through Hermes.
 
 ## Verification Pattern
 

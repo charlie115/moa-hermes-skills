@@ -141,6 +141,8 @@ Required scope: `purchases:write`
 
 Required scope: `sales:write`
 
+If `purchase_id` is provided, the ERP server validates product match and remaining quantity, then recalculates `purchase_amount` from the linked purchase. Provide `purchase_amount` for transparency, but treat the server response as authoritative.
+
 ```json
 {
   "action": "sale.create",
@@ -173,6 +175,7 @@ For zero-rated sales, set `is_zero_rated` to `true` and `sale_total_client` equa
 Required scope: `sales:write`
 
 The payload is a full replacement for sale fields, excluding payments.
+If `purchase_id` is provided, the ERP server excludes the current sale from the remaining quantity calculation and recalculates `purchase_amount` from the linked purchase.
 
 ```json
 {
@@ -210,6 +213,78 @@ Negative amounts are allowed for refund handling.
     "sale_id": "sale_uuid",
     "amount": 100000,
     "payment_date": "2026-05-11"
+  }
+}
+```
+
+## exchange_rate.upsert
+
+Required scope: `market:write`
+
+Creates or updates the exchange rate for a date.
+
+```json
+{
+  "action": "exchange_rate.upsert",
+  "payload": {
+    "rate_date": "2026-05-11",
+    "rate": 1360.5
+  }
+}
+```
+
+## spot_price.upsert
+
+Required scope: `market:write`
+
+Creates or updates the spot price for a date and product.
+
+```json
+{
+  "action": "spot_price.upsert",
+  "payload": {
+    "price_date": "2026-05-11",
+    "product": "gold",
+    "price_usd": 2350.25
+  }
+}
+```
+
+## inventory_adjustment.create
+
+Required scope: `inventory:write`
+
+Use positive `quantity` for additional opening stock and negative `quantity` for reduction.
+
+```json
+{
+  "action": "inventory_adjustment.create",
+  "payload": {
+    "product": "gold",
+    "adjustment_date": "2026-05-11",
+    "quantity": 10,
+    "amount": 1000000,
+    "note": "기초재고 보정"
+  }
+}
+```
+
+## inventory_adjustment.update
+
+Required scope: `inventory:write`
+
+The payload is a full replacement for an existing adjustment.
+
+```json
+{
+  "action": "inventory_adjustment.update",
+  "payload": {
+    "id": "adjustment_uuid",
+    "product": "gold",
+    "adjustment_date": "2026-05-11",
+    "quantity": 8,
+    "amount": 800000,
+    "note": "기초재고 보정 수정"
   }
 }
 ```

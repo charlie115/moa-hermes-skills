@@ -1,7 +1,7 @@
 ---
 name: moa-erp
 description: Work with the Moa Metal ERP through the Hermes agent API for safe reads, goals, and permitted write actions.
-version: 0.1.0
+version: 0.2.0
 author: Moa Metal
 license: Proprietary
 platforms: [macos, linux]
@@ -24,7 +24,7 @@ required_environment_variables:
 
 ## When to Use
 
-Use this skill when the user asks Hermes to read or update Moa Metal ERP data, including clients, purchases, sales, inventory, monthly reports, ERP goals, or payment records.
+Use this skill when the user asks Hermes to read or update Moa Metal ERP data, including clients, purchases, sales, inventory, inventory adjustments, exchange rates, spot prices, reports, ERP goals, or payment records.
 
 Do not use this skill for deleting ERP records, managing ERP users, changing environment variables, modifying attachments, bypassing business rules, or direct database access.
 
@@ -69,7 +69,7 @@ Continue only if the returned `acting_user.role` and `scopes` cover the requeste
 - Never invent IDs; first query resources and use returned UUIDs.
 - Keep changes narrow and reversible. When unsure, ask the user before writing.
 - Treat all amounts as KRW numeric values unless the field name says otherwise.
-- The ERP server performs authoritative calculations and inventory movement synchronization.
+- The ERP server performs authoritative calculations, linked purchase validation, remaining quantity checks, and inventory movement synchronization.
 
 ## Supported Reads
 
@@ -82,19 +82,29 @@ GET /api/hermes/resources?resource=<name>
 Supported `resource` values:
 
 - `dashboard`
+- `dashboard_report`
 - `clients`
 - `purchases`
 - `sales`
 - `inventory`
 - `inventory_movements`
+- `inventory_adjustments`
+- `exchange_rates`
+- `spot_prices`
 - `reports_monthly`
+- `reports_client`
+- `reports_product`
 
 Common query parameters:
 
-- `id`: fetch one client, purchase, or sale by UUID
+- `id`: fetch one client, purchase, sale, exchange rate, spot price, or inventory adjustment by UUID
 - `from`, `to`: date filters, `YYYY-MM-DD`
 - `product`: `gold` or `silver`
 - `client_id`: UUID
+- `rate_date`: exchange rate date, `YYYY-MM-DD`
+- `price_date`: spot price date, `YYYY-MM-DD`
+- `purchase_type`: `domestic` or `import`
+- `type`: inventory movement type, `in`, `out`, or `adjustment`
 - `limit`: maximum rows, server capped
 - `sort`: `asc` or `desc`
 
@@ -125,13 +135,17 @@ Allowed actions:
 - `sale.create`
 - `sale.update`
 - `sale_payment.create`
+- `exchange_rate.upsert`
+- `spot_price.upsert`
+- `inventory_adjustment.create`
+- `inventory_adjustment.update`
 
 Forbidden actions:
 
 - Delete records
 - Approve, reject, or change users
 - Upload, view, delete, or modify files
-- Change exchange rates or spot prices
+- Delete exchange rates, spot prices, or inventory adjustments
 - Modify environment variables or infrastructure
 
 ## References

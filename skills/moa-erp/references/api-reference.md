@@ -63,12 +63,32 @@ GET /api/hermes/resources?resource=<resource>
 Resources:
 
 - `dashboard`
+- `dashboard_report`
 - `clients`
 - `purchases`
 - `sales`
 - `inventory`
 - `inventory_movements`
+- `inventory_adjustments`
+- `exchange_rates`
+- `spot_prices`
 - `reports_monthly`
+- `reports_client`
+- `reports_product`
+
+Common query parameters:
+
+- `id`: fetch one client, purchase, sale, exchange rate, spot price, or inventory adjustment by UUID
+- `search`: client search text
+- `from`, `to`: date filters, `YYYY-MM-DD`
+- `product`: `gold` or `silver`
+- `client_id`: UUID
+- `rate_date`: exchange rate date, `YYYY-MM-DD`
+- `price_date`: spot price date, `YYYY-MM-DD`
+- `purchase_type`: `domestic` or `import`
+- `type`: inventory movement type, `in`, `out`, or `adjustment`
+- `limit`: maximum rows, server capped
+- `sort`: `asc` or `desc`
 
 Examples:
 
@@ -84,6 +104,16 @@ curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=clients&search=í…Œì
 
 ```bash
 curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=purchases&id=<purchase_uuid>" \
+  -H "Authorization: Bearer $HERMES_ERP_API_KEY"
+```
+
+```bash
+curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=exchange_rates&from=2026-05-01&to=2026-05-31" \
+  -H "Authorization: Bearer $HERMES_ERP_API_KEY"
+```
+
+```bash
+curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=reports_product&from=2026-01-01&to=2026-05-31&product=gold" \
   -H "Authorization: Bearer $HERMES_ERP_API_KEY"
 ```
 
