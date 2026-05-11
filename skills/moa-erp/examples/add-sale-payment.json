@@ -1,0 +1,8 @@
+{
+  "action": "sale_payment.create",
+  "payload": {
+    "sale_id": "00000000-0000-0000-0000-000000000000",
+    "amount": 100000,
+    "payment_date": "2026-05-11"
+  }
+}

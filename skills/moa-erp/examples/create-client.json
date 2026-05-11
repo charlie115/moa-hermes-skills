@@ -1,0 +1,15 @@
+{
+  "action": "client.create",
+  "payload": {
+    "name": "테스트 거래처",
+    "business_no": "123-45-67890",
+    "is_import": false,
+    "email": "",
+    "contacts": [
+      {
+        "name": "홍길동",
+        "phone": "010-0000-0000"
+      }
+    ]
+  }
+}

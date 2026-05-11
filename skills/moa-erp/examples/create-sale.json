@@ -1,0 +1,22 @@
+{
+  "action": "sale.create",
+  "payload": {
+    "client_id": "00000000-0000-0000-0000-000000000000",
+    "purchase_id": "00000000-0000-0000-0000-000000000000",
+    "product": "gold",
+    "quantity": 10,
+    "confirm_date": "2026-05-11",
+    "purchase_amount": 900000,
+    "premium_margin": 0,
+    "sale_amount": 1000000,
+    "sale_total_client": 1100000,
+    "is_zero_rated": false,
+    "discount_amount": 0,
+    "discount_includes_vat": false,
+    "contract_date": "2026-05-11",
+    "ship_date": "2026-05-11",
+    "tax_invoice_date": "2026-05-11",
+    "note": "에르메스 예시 매출",
+    "payments": []
+  }
+}
