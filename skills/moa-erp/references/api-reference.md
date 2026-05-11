@@ -33,7 +33,7 @@ Adapter behavior:
 - For writes, re-reads the affected record when it can infer the target.
 - Accepts payloads as JSON strings, `@file`, plain file paths, or `-` for stdin.
 
-Use raw `curl` examples below only when the adapter is unavailable or when debugging the adapter itself.
+Use raw HTTP contracts below only when the adapter is unavailable or when debugging the adapter itself.
 
 ## Identity
 
@@ -114,28 +114,23 @@ Common query parameters:
 Examples:
 
 ```bash
-curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=sales&from=2026-05-01&to=2026-05-31&limit=100" \
-  -H "Authorization: Bearer $HERMES_ERP_API_KEY"
+python3 skills/moa-erp/scripts/moa_erp.py resource sales --param from=2026-05-01 --param to=2026-05-31 --param limit=100
 ```
 
 ```bash
-curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=clients&search=테스트" \
-  -H "Authorization: Bearer $HERMES_ERP_API_KEY"
+python3 skills/moa-erp/scripts/moa_erp.py resource clients --param search=테스트
 ```
 
 ```bash
-curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=purchases&id=<purchase_uuid>" \
-  -H "Authorization: Bearer $HERMES_ERP_API_KEY"
+python3 skills/moa-erp/scripts/moa_erp.py resource purchases --param id=<purchase_uuid>
 ```
 
 ```bash
-curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=exchange_rates&from=2026-05-01&to=2026-05-31" \
-  -H "Authorization: Bearer $HERMES_ERP_API_KEY"
+python3 skills/moa-erp/scripts/moa_erp.py resource exchange_rates --param from=2026-05-01 --param to=2026-05-31
 ```
 
 ```bash
-curl -sS "$HERMES_ERP_BASE_URL/api/hermes/resources?resource=reports_product&from=2026-01-01&to=2026-05-31&product=gold" \
-  -H "Authorization: Bearer $HERMES_ERP_API_KEY"
+python3 skills/moa-erp/scripts/moa_erp.py resource reports_product --param from=2026-01-01 --param to=2026-05-31 --param product=gold
 ```
 
 ## Actions

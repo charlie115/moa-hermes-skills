@@ -63,8 +63,7 @@ The adapter validates supported resources/actions, refuses non-`/api/hermes/*` p
 Always start a session by checking identity and effective permissions:
 
 ```bash
-curl -sS "$HERMES_ERP_BASE_URL/api/hermes/me" \
-  -H "Authorization: Bearer $HERMES_ERP_API_KEY"
+python3 skills/moa-erp/scripts/moa_erp.py me
 ```
 
 Continue only if the returned `acting_user.role` and `scopes` cover the requested work.
@@ -165,7 +164,7 @@ Forbidden actions:
 
 Load these files only when needed:
 
-- `references/api-reference.md`: endpoint contract and curl patterns
+- `references/api-reference.md`: endpoint contract and adapter usage patterns
 - `references/action-payloads.md`: action payload schemas
 - `references/business-rules.md`: ERP-specific guardrails and calculation rules
 - `examples/*.json`: ready-to-adapt request examples
